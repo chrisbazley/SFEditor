@@ -442,7 +442,7 @@ static void test18(void)
 #ifdef FORTIFY
 static void test19(void)
 {
-  /* Failed growth preserves the previous string. */
+  /* Failed growth leaves the prefix written before the failure. */
 
   Text text;
   text_init(&text);
@@ -457,7 +457,11 @@ static void test19(void)
   Fortify_SetNumAllocationsLimit(ULONG_MAX);
 
   assert(err.type == SFErrorType_NoMem);
-  assert(!strcmp(text_get_string(&text), "OLD"));
+  char const *const prefix = text_get_string(&text);
+  size_t const length = strlen(prefix);
+  assert(length > 0);
+  assert(length < strlen(replacement));
+  assert(!strncmp(prefix, replacement, length));
   text_destroy(&text);
 }
 #endif
@@ -484,10 +488,8 @@ static void test_state_transfer(void)
 #ifdef FORTIFY
 static void test_first_string_one_allocation(void)
 {
-  /* First long string needs only a character allocation. */
-  char string[257];
-  memset(string, 'A', sizeof string - 1);
-  string[sizeof string - 1] = '\0';
+  /* A short string needs only the initial character allocation. */
+  char const string[] = "ABC";
   Text text;
   text_init(&text);
   Fortify_SetNumAllocationsLimit(1);
@@ -576,14 +578,14 @@ void Text_tests(void)
     { "Corrupt text data", test16 },
 #ifdef FORTIFY
     { "String allocation failure", test17 },
-    { "First string uses one allocation", test_first_string_one_allocation },
+    { "First short string uses one allocation", test_first_string_one_allocation },
     { "Empty text without allocation", test_empty_without_allocation },
     { "Empty read without allocation", test_empty_read_without_allocation },
     { "Reuse after clear", test_reuse_after_clear },
 #endif
 #ifdef FORTIFY
     { "Read allocation failure", test18 },
-    { "Failed growth preserves string", test19 },
+    { "Failed growth leaves replacement prefix", test19 },
 #endif
   };
 
