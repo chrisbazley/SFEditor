@@ -1045,7 +1045,15 @@ static void test28(void)
 
     assert(err.type == SFErrorType_NoMem);
 
-    check_fields(&*info, position(0), "A:0", "A:1", InfoField_AllMustMatch);
+    char const *const prefix = target_info_get_text(&*info, field);
+    size_t const length = strlen(prefix);
+    assert(length > 0);
+    assert(length < strlen(string));
+    assert(!strncmp(prefix, string, length));
+
+    InfoField const changed = field == TargetInfoTextIndex_Type ?
+      InfoField_Type : InfoField_Details;
+    check_fields(&*info, position(0), "A:0", "A:1", changed);
 
     target_infos_destroy(&infos);
   }

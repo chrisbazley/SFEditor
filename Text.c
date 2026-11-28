@@ -171,24 +171,17 @@ SFError text_set_string(Text *const text, char const *const string)
 {
   assert(text != NULL);
   DEBUGF("Set text string '%s'\n", string);
-  size_t const len = strlen(string);
   strb_t *const sb = &text->string;
-  size_t const old_len = strb_len(sb);
-  // The position is at the end; reserve any growth before changing characters.
-  if (len > old_len && !strb_write(sb, len - old_len))
-  {
-    return SFERROR(NoMem);
-  }
-  char *const buf = strb_ptr(sb);
+  strb_empty(sb);
 
   // Round trip to ensure stored string is representative.
-  for (size_t i = 0; i < len; ++i) {
-    int const c = decode_char(encode_char(string[i]));
-    buf[i] = (char)c;
-    assert(c == buf[i]);
+  for (char const *ch = string; *ch; ++ch) {
+    int const c = decode_char(encode_char(*ch));
+    if (strb_putc(sb, c) == EOF) {
+      return SFERROR(NoMem);
+    }
   }
 
-  strb_delto(sb, len);
   return SFERROR(OK);
 }
 
@@ -232,7 +225,8 @@ void text_write_block(Text const *const text, Writer *const writer)
 {
   assert(text != NULL);
   char const *const str = text_get_string(text);
-  size_t const str_size = strlen(str) + 1; /* for terminator */
+  size_t const len = strb_len(&text->string);
+  size_t const str_size = len + 1; /* for terminator */
 
   writer_fseek(writer, BytesPerAddresses, SEEK_CUR);
   writer_fwrite_int32(text->params.duration, writer);
@@ -246,10 +240,13 @@ void text_write_block(Text const *const text, Writer *const writer)
   writer_fwrite_int32(text->params.cursor_type, writer);
   writer_fwrite_int32(text->params.colour, writer);
 
-  for (size_t i = 0; i < str_size; ++i)
+  for (size_t i = 0; i < len; ++i)
   {
+    // The empty fallback has length zero, so this loop cannot access it.
+    // NOLINTNEXTLINE(clang-analyzer-security.ArrayBound)
     writer_fputc(encode_char(str[i]), writer);
   }
+  writer_fputc(encode_char('\0'), writer);
   assert(str_size <= LONG_MAX);
   writer_fseek(writer, (long)(WORD_ALIGN_SZ(str_size) - str_size), SEEK_CUR);
 
