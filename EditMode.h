@@ -7,6 +7,7 @@
 #ifndef EditMode_h
 #define EditMode_h
 
+#include <stdint.h>
 #include <stdbool.h>
 #include "PalEntry.h"
 #include "Vertex.h"
@@ -26,7 +27,7 @@ typedef bool EditModeAutoSelectFn(Editor *editor, MapPoint fine_pos,
                                   struct EditWin *edit_win);
 
 typedef void EditModeAutoDeselectFn(Editor *editor);
-typedef int  EditModeMiscEventFn(Editor *editor, int event_code);
+typedef int  EditModeMiscEventFn(Editor *editor, int32_t event_code);
 typedef bool EditModeCanDrawGridFn(Editor *editor,
                                    struct EditWin const *edit_win);
 

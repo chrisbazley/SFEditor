@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include <string.h>
 
 #include "event.h"
@@ -48,7 +49,7 @@ enum {
 
 /* ---------------- Private functions ---------------- */
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);

@@ -215,7 +215,7 @@ static void read_win(EditSession *const session, ObjectId const dbox_id)
   }
 }
 
-static int optionbutton_state_changed(int const event_code, ToolboxEvent *const event,
+static int optionbutton_state_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == OptionButton_StateChanged);
@@ -241,7 +241,7 @@ static int optionbutton_state_changed(int const event_code, ToolboxEvent *const 
   return 1; /* event handled */
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -265,7 +265,7 @@ static int actionbutton_selected(int const event_code, ToolboxEvent *const event
   return 1; /* event handled */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -325,7 +325,7 @@ bool SpecialShip_init(SpecialShipData *const special_ship_data, EditSession *con
     return false;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { ActionButton_Selected, actionbutton_selected },

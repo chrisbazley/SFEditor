@@ -369,7 +369,7 @@ static void read_win(MapPropDbox *const prop)
   }
 }
 
-static int arrows_handler(int const event_code, ToolboxEvent *const event,
+static int arrows_handler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Rotate displayed animation frames left (earlier) or right (later)  */
@@ -474,7 +474,7 @@ static int arrows_handler(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int numberrange_value_changed(int const event_code, ToolboxEvent *const event,
+static int numberrange_value_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Enable/disable numeric display of tile number and update picture of tile
@@ -513,7 +513,7 @@ static int numberrange_value_changed(int const event_code, ToolboxEvent *const e
   return 0; /* unknown gadget */
 }
 
-static int optionbutton_state_changed(int const event_code, ToolboxEvent *const event,
+static int optionbutton_state_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Enable/disable numeric display of tile number and update picture of tile
@@ -561,7 +561,7 @@ static int optionbutton_state_changed(int const event_code, ToolboxEvent *const 
   return 1; /* claim event */
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -599,7 +599,7 @@ static int actionbutton_selected(int const event_code, ToolboxEvent *const event
   return 1; /* event handled */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -639,7 +639,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1;
 }
 
-static int has_been_hidden(int const event_code, ToolboxEvent *const event,
+static int has_been_hidden(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_HasBeenHidden);
@@ -714,7 +714,7 @@ static int redraw_window(int const event_code, WimpPollBlock *const event,
                             gadgets_tile_display[t], &plot_icon.bbox)))
         break;
 
-      DEBUG("Bounding box of gadget %d: X %d to %d, Y %d to %d",
+      DEBUG("Bounding box of gadget %" PRId32 ": X %d to %d, Y %d to %d",
             gadgets_tile_display[t], plot_icon.bbox.xmin, plot_icon.bbox.xmax,
             plot_icon.bbox.ymin, plot_icon.bbox.ymax);
 
@@ -744,7 +744,7 @@ static bool register_event_handlers(MapPropDbox *const prop)
 {
   assert(prop != NULL);
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } tbox_handlers[] = {
     { Window_AboutToBeShown, about_to_be_shown },
@@ -793,7 +793,7 @@ static _Optional MapPropDbox *create_dbox(MapPropDboxes *const prop_dboxes, MapP
   };
 
   if (!E(toolbox_create_object(0, "MapProp", &prop->my_object))) {
-    DEBUG("MapProp object id is %d", prop->my_object);
+    DEBUG("MapProp object id is %" PRId32, prop->my_object);
 
     if (register_event_handlers(&*prop)) {
       if (!intdict_insert(&prop_dboxes->sa, map_coords_to_key(pos), prop, NULL)) {

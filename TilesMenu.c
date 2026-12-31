@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include <assert.h>
 #include <string.h>
 #include "stdio.h"
@@ -70,14 +71,14 @@ static void update_tiles_menu(PaletteData *const pal_data)
              Palette_get_ordered_flag(pal_data)));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
   NOT_USED(event);
   assert(event_code == Menu_AboutToBeShown);
   NOT_USED(event_code);
-  DEBUG ("Tiles palette menu 0x%x is about to be shown", id_block->self_id);
+  DEBUG ("Tiles palette menu %" PRId32 " is about to be shown", id_block->self_id);
   assert(id_block->self_id == tiles_menu_id);
 
   void *pal_data;
@@ -95,7 +96,7 @@ void TilesMenu_created(ObjectId const id)
   tiles_menu_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_AboutToBeShown, about_to_be_shown }

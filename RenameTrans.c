@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdio.h"
 #include "stdlib.h"
 #include <string.h>
@@ -57,7 +58,7 @@ enum {
 
 /* ---------------- Private functions ---------------- */
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -113,7 +114,7 @@ static int actionbutton_selected(int const event_code, ToolboxEvent *const event
   return 0; /* pass event on */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -156,7 +157,7 @@ void RenameTrans_created(ObjectId const id)
 
   /* Install handlers */
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { ActionButton_Selected, actionbutton_selected },

@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include <assert.h>
 
 #include "event.h"
@@ -85,7 +86,7 @@ static void update_edit_menu(EditWin *const edit_win)
     !Editor_can_create_transfer(editor)));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);

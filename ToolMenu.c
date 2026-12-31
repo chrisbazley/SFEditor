@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include <assert.h>
 
 #include "toolbox.h"
@@ -117,7 +118,7 @@ static void update_tool_menu(Editor const *const editor)
   }
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -134,7 +135,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -178,7 +179,7 @@ void ToolMenu_created(ObjectId const menu_id)
   selected = NULL_ComponentId;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

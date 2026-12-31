@@ -19,6 +19,7 @@
  */
 
 /* ANSI library files */
+#include <stdint.h>
 #include "stdlib.h"
 
 /* RISC OS library files */
@@ -84,7 +85,7 @@ int main(int argc, char *argv[])
 
 #ifdef FORTIFY
   { /* Wait for idle time (after object auto-creation event delivery) */
-    unsigned int mask;
+    uint32_t mask;
     int event_code;
     EF(event_get_mask(&mask));
 

@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include <stdbool.h>
 #include <string.h>
 
@@ -43,13 +44,13 @@ void fsmenu_grey_internal(ObjectId const menu,
 {
   ComponentId menu_entry = 0;
 
-  DEBUG("Updating menu %d to %s internal files", menu,
+  DEBUG("Updating menu %" PRId32 " to %s internal files", menu,
   grey_internal ? "fade" : "unfade");
 
   for (size_t name_num = 0; *leaf_names[name_num].leaf_name != '\0'; name_num++) {
     if (inc_blank || stricmp(leaf_names[name_num].leaf_name, BLANK_FILE) != 0) {
       if (leaf_names[name_num].is_internal) {
-        DEBUG("%sfading entry %d", grey_internal ? "" : "un", menu_entry);
+        DEBUG("%sfading entry %" PRId32, grey_internal ? "" : "un", menu_entry);
         ON_ERR_RPT_RTN(menu_set_fade(0, menu, menu_entry, grey_internal));
       }
       menu_entry++;
@@ -68,7 +69,7 @@ ComponentId fsmenu_build(ObjectId const menu,
   ComponentId ticked = NULL_ComponentId;
   MenuTemplateEntry new_entry = {.text = leaf_names[0].leaf_name};
 
-  DEBUG("Building menu %d from leafname array %p (%sinclude 'Blank', "
+  DEBUG("Building menu %" PRId32 " from leafname array %p (%sinclude 'Blank', "
         "%sadd 'None', %sfade internal files)", menu, (void *)leaf_names,
         inc_blank ? "" : "don't ",
         add_none ? "" : "don't ",
@@ -97,7 +98,7 @@ ComponentId fsmenu_build(ObjectId const menu,
       new_entry.text = leaf_names[name_num].leaf_name;
       new_entry.max_text = sizeof(Filename);
 
-      DEBUGF("Adding entry %d to menu %d ('%s'%s%s%s)\n", new_entry.component_id,
+      DEBUGF("Adding entry %" PRId32 " to menu %" PRId32 " ('%s'%s%s%s)\n", new_entry.component_id,
             menu, new_entry.text,
             TEST_BITS(new_entry.flags, Menu_Entry_Ticked) ? ", ticked" : "",
             TEST_BITS(new_entry.flags, Menu_Entry_DottedLine) ? ", underlined" : "",
@@ -122,7 +123,7 @@ ComponentId fsmenu_build(ObjectId const menu,
     new_entry.click_event = Menu_Selection;
     new_entry.max_text = (int)strlen(new_entry.text)+1;
 
-    DEBUGF("Adding entry %d to menu %d ('%s'%s%s%s)\n", new_entry.component_id,
+    DEBUGF("Adding entry %" PRId32 " to menu %" PRId32 " ('%s'%s%s%s)\n", new_entry.component_id,
           menu, new_entry.text,
           TEST_BITS(new_entry.flags, Menu_Entry_Ticked) ? ", ticked" : "",
           TEST_BITS(new_entry.flags, Menu_Entry_DottedLine) ? ", underlined" : "",

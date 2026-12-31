@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include <assert.h>
 
 #include "event.h"
@@ -42,7 +43,7 @@ static ComponentId which_ticked = NULL_ComponentId;
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_Selection);
@@ -61,7 +62,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
     return 0;
   }
 
-  DEBUG("Mission type menu item %d selected", id_block->self_component);
+  DEBUG("Mission type menu item %" PRId32 " selected", id_block->self_component);
 
   if (id_block->self_component != which_ticked)
   {
@@ -80,7 +81,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);
@@ -102,7 +103,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   MissionType const type = mission_get_type(&*m);
 
   if ((ComponentId)(type - MissionType_Normal) != which_ticked) {
-    DEBUG("Moving menu tick from %d to %d", which_ticked, type - MissionType_Normal);
+    DEBUG("Moving menu tick from %" PRId32 " to %d", which_ticked, type - MissionType_Normal);
 
     /* Remove any existing menu tick */
     if (which_ticked != NULL_ComponentId)
@@ -126,7 +127,7 @@ void misstype_created(ObjectId const id)
   menu_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <stdbool.h>
 #include <assert.h>
@@ -170,7 +171,7 @@ static void setup_win(ObjectId const performance_dbox, BPerfDboxData const *cons
              ComponentId_PLEBFREQ, big_perform_get_ship_prob(bperf)));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -183,7 +184,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int optionhandler(int const event_code, ToolboxEvent *const event,
+static int optionhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -199,7 +200,7 @@ static int optionhandler(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -249,7 +250,7 @@ bool BPerfDbox_init(BPerfDboxData *const performance_data,
   }
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { ActionButton_Selected, actionbutton_selected },

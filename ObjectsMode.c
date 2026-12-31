@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include <assert.h>
 #include <limits.h>
 #include <stdbool.h>
@@ -1825,7 +1826,7 @@ static size_t ObjectsMode_max_selected(Editor const *const editor)
   return Obj_Area;
 }
 
-static int ObjectsMode_misc_event(Editor *const editor, int event_code)
+static int ObjectsMode_misc_event(Editor *const editor, int32_t event_code)
 {
   switch (event_code) {
     case EVENT_DELETE_SEL_TRIG:

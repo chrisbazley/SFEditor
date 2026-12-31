@@ -311,7 +311,7 @@ static bool calcmaxcolumns(PaletteData *const pal_data, int const new_width)
     (vertical scrollbar) and the width of the desktop area.
     Returns 'true' if the maximum width (in columns) has changed. */
   assert(pal_data != NULL);
-  DEBUG ("Calculating maximum width of palette %p (object 0x%x)", (void *)pal_data,
+  DEBUG ("Calculating maximum width of palette %p (object %" PRId32 ")", (void *)pal_data,
          pal_data->my_object);
 
   int sbar_width = 0;
@@ -380,7 +380,7 @@ static void set_extent(PaletteData *const pal_data, BBox const *const visible_ar
   assert(visible_area);
   ObjectId const pal_id = pal_data->my_object;
 
-  DEBUG ("Setting extent of palette %p (object 0x%x)", (void *)pal_data, pal_id);
+  DEBUG ("Setting extent of palette %p (object %" PRId32 ")", (void *)pal_data, pal_id);
 
   BBox extent = calc_extent(pal_data);
 
@@ -413,7 +413,7 @@ static void set_extent(PaletteData *const pal_data, BBox const *const visible_ar
 static void redraw_below_pos(PaletteData *const pal_data, Vertex start_pos)
 {
   assert(pal_data != NULL);
-  DEBUG ("Redrawing palette %p (object 0x%x) below %d,%d", (void *)pal_data,
+  DEBUG ("Redrawing palette %p (object %" PRId32 ") below %d,%d", (void *)pal_data,
          pal_data->my_object, start_pos.x, start_pos.y);
 
   assert(pal_data->my_object != NULL_ObjectId);
@@ -776,7 +776,7 @@ static int redraw_window(int const event_code, WimpPollBlock *const event,
   int more;
 
   assert(pal_data != NULL);
-  DEBUG ("Request to redraw palette %p (object 0x%x)", (void *)pal_data,
+  DEBUG ("Request to redraw palette %p (object %" PRId32 ")", (void *)pal_data,
          pal_data->my_object);
   assert(pal_data->my_object == id_block->self_id);
 
@@ -868,7 +868,7 @@ static int mouse_click(int const event_code, WimpPollBlock *const event,
   WimpGetWindowStateBlock state;
 
   assert(pal_data != NULL);
-  DEBUGF("Mouse click on palette %p (object 0x%x) buttons=%d pos=%d,%d\n",
+  DEBUGF("Mouse click on palette %p (object %" PRId32 ") buttons=%d pos=%d,%d\n",
          (void *)pal_data, pal_data->my_object, mouse_click->buttons,
          mouse_click->mouse_x, mouse_click->mouse_y);
 
@@ -928,7 +928,7 @@ static bool reformat(PaletteData *const pal_data, ReformatAction const action,
      reformat display if no. of columns changed. ReformatAction_Force means force
      reformat of whole display. Returns true if the display was re-formatted. */
   assert(pal_data != NULL);
-  DEBUG("Reformatting palette %p (object 0x%x) for current window width",
+  DEBUG("Reformatting palette %p (object %" PRId32 ") for current window width",
         (void *)pal_data, pal_data->my_object);
 
   WimpGetWindowStateBlock state;
@@ -973,7 +973,7 @@ static int close_window(int const event_code, WimpPollBlock *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -1004,7 +1004,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int has_been_hidden(int const event_code, ToolboxEvent *const event,
+static int has_been_hidden(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_HasBeenHidden);
@@ -1085,7 +1085,7 @@ static void set_ordered_flag(PaletteData *const pal_data, bool const numeric_ord
   }
 }
 
-static int user_event(int const event_code, ToolboxEvent *const event,
+static int user_event(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -1152,7 +1152,7 @@ static int user_event(int const event_code, ToolboxEvent *const event,
 static void setselrowcol(PaletteData *const pal_data)
 {
   assert(pal_data != NULL);
-  DEBUG ("Recalculating position of selected item in palette %p (object 0x%x)",
+  DEBUG ("Recalculating position of selected item in palette %p (object %" PRId32 ")",
          (void *)pal_data, pal_data->my_object);
 
   pal_data->sel_pos.y = (int)pal_data->sel_index / pal_data->grid_size.x;
@@ -1178,7 +1178,7 @@ static bool update_title(PaletteData *const pal_data)
 {
 
   assert(pal_data != NULL);
-  DEBUG ("Updating title of palette %p (object 0x%x)", (void *)pal_data,
+  DEBUG ("Updating title of palette %p (object %" PRId32 ")", (void *)pal_data,
          pal_data->my_object);
 
   assert(pal_data->parent_editor != NULL);
@@ -1195,7 +1195,7 @@ static void do_finalise(PaletteData *const pal_data, bool const reinit)
   /* Tell the previous client (if any) to tidy up any state associated
      with this palette */
   assert(pal_data != NULL);
-  DEBUG ("Finalising client of palette %p (object 0x%x)", (void *)pal_data,
+  DEBUG ("Finalising client of palette %p (object %" PRId32 ")", (void *)pal_data,
          pal_data->my_object);
 
   if (pal_data->client_functions == NULL) {
@@ -1222,7 +1222,7 @@ static void do_finalise(PaletteData *const pal_data, bool const reinit)
     if (!E(window_get_menu(0, pal_data->my_object, &menu_id)) &&
         menu_id != NULL_ObjectId)
     {
-      DEBUG ("Detaching palette menu 0x%x", menu_id);
+      DEBUG ("Detaching palette menu %" PRId32, menu_id);
       E(window_set_menu(0, pal_data->my_object, NULL_ObjectId));
     } else {
       DEBUG ("Palette currently has no menu");
@@ -1237,7 +1237,7 @@ static bool do_init(PaletteData *const pal_data,
   _Optional const PaletteClientFuncts *client_functions, bool const reinit)
 {
   assert(pal_data != NULL);
-  DEBUG ("Initialising new client of palette %p (object 0x%x)", (void *)pal_data,
+  DEBUG ("Initialising new client of palette %p (object %" PRId32 ")", (void *)pal_data,
          pal_data->my_object);
 
   reset_vars(pal_data);
@@ -1320,7 +1320,7 @@ bool Palette_init(PaletteData *const pal_data, Editor *parent_editor)
     DEBUG ("Failed to create Palette object");
     return false;
   }
-  DEBUG("Palette object id is 0x%x", pal_data->my_object);
+  DEBUG("Palette object id is %" PRId32, pal_data->my_object);
 
   bool success = !E(toolbox_set_client_handle(0, pal_data->my_object, pal_data));
 
@@ -1362,7 +1362,7 @@ bool Palette_init(PaletteData *const pal_data, Editor *parent_editor)
   }
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } tbox_handlers[] = {
     {Window_AboutToBeShown, about_to_be_shown},
@@ -1401,7 +1401,7 @@ EditSession *Palette_get_session(PaletteData const *const pal_data)
 void Palette_set_menu(PaletteData *const pal_data, ObjectId const menu_id)
 {
   assert(pal_data != NULL);
-  DEBUG("Setting palette menu 0x%x", menu_id);
+  DEBUG("Setting palette menu %" PRId32, menu_id);
   E(window_set_menu(0, pal_data->my_object, menu_id));
 }
 
@@ -1429,7 +1429,7 @@ void Palette_reveal(PaletteData *const pal_data)
 void Palette_destroy(PaletteData *const pal_data)
 {
   assert(pal_data != NULL);
-  DEBUG ("Palette %p (object 0x%x) was deleted", (void *)pal_data, pal_data->my_object);
+  DEBUG ("Palette %p (object %" PRId32 ") was deleted", (void *)pal_data, pal_data->my_object);
 
   do_finalise(pal_data, false);
 
@@ -1493,7 +1493,7 @@ void Palette_object_moved(PaletteData *const pal_data, int const old_object,
 void Palette_redraw_object(PaletteData *const pal_data, int object)
 {
   assert(pal_data != NULL);
-  DEBUG ("Redrawing item %d in palette %p (object 0x%x)", object, (void *)pal_data, pal_data->my_object);
+  DEBUG ("Redrawing item %d in palette %p (object %" PRId32 ")", object, (void *)pal_data, pal_data->my_object);
 
   assert(pal_data->client_functions != NULL);
   if (pal_data->client_functions == NULL) {
@@ -1536,7 +1536,7 @@ void Palette_redraw_name(PaletteData *const pal_data, int const object)
   }
 
   int const index = p_object_to_index(pal_data, object);
-  DEBUG ("Redrawing label %d in palette %p (object 0x%x)", index, (void *)pal_data, pal_data->my_object);
+  DEBUG ("Redrawing label %d in palette %p (object %" PRId32 ")", index, (void *)pal_data, pal_data->my_object);
   if (pal_data->client_functions && pal_data->client_functions->overlay_labels)
   {
     Palette_redraw_object(pal_data, index);

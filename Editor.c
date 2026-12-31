@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <ctype.h>
 #include "stdio.h"
@@ -482,7 +483,7 @@ void Editor_cancel(Editor *const editor, EditWin *const edit_win)
   Editor_redraw_pending(editor, false);
 }
 
-int Editor_misc_event(Editor *const editor, int const event_code)
+int Editor_misc_event(Editor *const editor, int32_t const event_code)
 {
   assert(editor != NULL);
   assert(editor->mode_functions != NULL);

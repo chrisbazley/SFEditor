@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include <stdbool.h>
 #include "stdio.h"
 #include <string.h>
@@ -70,7 +71,7 @@ enum {
 
 void StatusBar_init(StatusBarData *const statusbar_data, ObjectId const id)
 {
-  DEBUG("Initializing status bar object 0x%x", id);
+  DEBUG("Initializing status bar object %" PRId32, id);
   assert(statusbar_data != NULL);
   assert(id != NULL_ObjectId);
 

@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include "toolbox.h"
 #include "event.h"
 #include "menu.h"
@@ -51,7 +52,7 @@ ObjectId MapFiles_sharedid = NULL_ObjectId;
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_submenu(int const event_code, ToolboxEvent *const event,
+static int menu_submenu(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_SubMenu);
@@ -68,13 +69,13 @@ static int menu_submenu(int const event_code, ToolboxEvent *const event,
   ON_ERR_RPT_RTN_V(menu_get_sub_menu_show(0, id_block->self_id,
   id_block->self_component, &sub_menu), 1);
 
-  DEBUG("Setting title of sub menu %d to '%s'", sub_menu, title);
+  DEBUG("Setting title of sub menu %" PRId32 " to '%s'", sub_menu, title);
   E(menu_set_title(0, sub_menu, title));
 
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);
@@ -109,7 +110,7 @@ void MapFiles_created(ObjectId const id)
   MapFiles_sharedid = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_SubMenu, menu_submenu },

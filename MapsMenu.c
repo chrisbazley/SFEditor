@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include "stdlib.h"
 #include <string.h>
 #include <assert.h>
@@ -52,7 +53,7 @@ static _Optional filescan_leafname *combined_list;
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_Selection);
@@ -89,7 +90,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Rebuild maps menu (dir was scanned when root menu opened) */
@@ -206,7 +207,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
 
   /* Remove any existing menu tick */
   if (ticked != NULL_ComponentId) {
-    DEBUG("Unticking entry %d of menu %d", ticked, id_block->self_id);
+    DEBUG("Unticking entry %" PRId32 " of menu %" PRId32, ticked, id_block->self_id);
     E(menu_set_tick(0, id_block->self_id, ticked, 0));
     ticked = NULL_ComponentId;
   }
@@ -221,7 +222,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
       if (stricmp(read_name, &*leafname_ptr) == 0) {
         /* Tick menu entry to show it is selected */
         E(menu_set_tick(0, id_block->self_id, entry, 1));
-        DEBUG("Ticking entry %d of menu %d", entry, id_block->self_id);
+        DEBUG("Ticking entry %" PRId32 " of menu %" PRId32, entry, id_block->self_id);
         ticked = entry;
         break;
       }
@@ -242,7 +243,7 @@ static void mapsmenu_cleanup(void)
 void mapsmenu_created(ObjectId const id)
 {
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

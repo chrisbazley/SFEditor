@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "strb.h"
 #include "OSFSCntrl.h"
 #include "stdlib.h"
@@ -50,7 +51,7 @@ static DataType data_type;
 
 /* ---------------- Private functions ---------------- */
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == SaveAs_AboutToBeShown);
@@ -90,7 +91,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int save_to_file(int const event_code, ToolboxEvent *const event,
+static int save_to_file(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -129,7 +130,7 @@ static int save_to_file(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int save_completed(int const event_code, ToolboxEvent *const event,
+static int save_completed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -156,7 +157,7 @@ static int save_completed(int const event_code, ToolboxEvent *const event,
 void sfsaveas_created(ObjectId const id)
 {
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { SaveAs_AboutToBeShown, about_to_be_shown },

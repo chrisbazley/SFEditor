@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "toolbox.h"
 #include "event.h"
 #include "window.h"
@@ -39,7 +40,7 @@ static ObjectId picker_id = NULL_ObjectId;
 
 /* ---------------- Private functions ---------------- */
 
-static int colourselhandler(int const event_code, ToolboxEvent *const event,
+static int colourselhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Pal256_ColourSelected);

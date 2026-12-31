@@ -18,7 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
-#include <stdint.h>
+#include <inttypes.h>
 #include "event.h"
 #include "toolbox.h"
 #include "window.h"
@@ -928,7 +928,7 @@ static void edit_trigger(ObjPropDbox *const prop)
 }
 #endif
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -1019,7 +1019,7 @@ static void setup_win_from_list(ObjPropDbox *const prop)
   E(actionbutton_set_text(0, prop->my_add_object, ComponentId_SetButton2, msgs_lookup(tok)));
 }
 
-static int actionbutton_selected_2(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected_2(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -1048,7 +1048,7 @@ static int actionbutton_selected_2(int const event_code, ToolboxEvent *const eve
 }
 #endif
 
-static int scrolllist_selection(int const event_code, ToolboxEvent *const event,
+static int scrolllist_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ScrollList_Selection);
@@ -1075,7 +1075,7 @@ static int scrolllist_selection(int const event_code, ToolboxEvent *const event,
   return 1;
 }
 
-static int radiobutton_changed(int const event_code, ToolboxEvent *const event,
+static int radiobutton_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == RadioButton_StateChanged);
@@ -1087,7 +1087,7 @@ static int radiobutton_changed(int const event_code, ToolboxEvent *const event,
   return 1;
 }
 
-static int numberrange_changed(int const event_code, ToolboxEvent *const event,
+static int numberrange_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == NumberRange_ValueChanged);
@@ -1104,7 +1104,7 @@ static int numberrange_changed(int const event_code, ToolboxEvent *const event,
   return 1;
 }
 
-static int ObjPropDboxes_about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int ObjPropDboxes_about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -1137,7 +1137,7 @@ static void delete_dbox(ObjPropDbox *const prop)
   free(prop);
 }
 
-static int ObjPropDboxes_has_been_hidden(int const event_code, ToolboxEvent *const event,
+static int ObjPropDboxes_has_been_hidden(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_HasBeenHidden);
@@ -1152,7 +1152,7 @@ static int ObjPropDboxes_has_been_hidden(int const event_code, ToolboxEvent *con
   return 1;
 }
 
-static int ObjPropDboxes_about_to_be_shown_2(int const event_code, ToolboxEvent *const event,
+static int ObjPropDboxes_about_to_be_shown_2(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -1181,7 +1181,7 @@ static bool register_event_handlers(ObjPropDbox *const prop)
 {
   assert(prop != NULL);
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } tbox_handlers[] = {
     { Window_AboutToBeShown, ObjPropDboxes_about_to_be_shown },
@@ -1204,7 +1204,7 @@ static bool register_event_handlers2(ObjPropDbox *const prop)
 {
   assert(prop != NULL);
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } tbox_handlers[] = {
     { Window_AboutToBeShown, ObjPropDboxes_about_to_be_shown_2 },
@@ -1253,7 +1253,7 @@ static _Optional ObjPropDbox *create_dbox(ObjPropDboxes *const prop_dboxes, MapP
   };
 
   if (!E(toolbox_create_object(0, SINGLE_DBOX ? "ObjProp" : "ObjPropB", &prop->my_object))) {
-    DEBUG("ObjProp object id is %d", prop->my_object);
+    DEBUG("ObjProp object id is %" PRId32, prop->my_object);
 
     if (register_event_handlers(&*prop)) {
       E(scrolllist_set_state(0, prop->my_object, ComponentId_TriggerList,
@@ -1265,7 +1265,7 @@ static _Optional ObjPropDbox *create_dbox(ObjPropDboxes *const prop_dboxes, MapP
       if (!E(toolbox_create_object(0, "ObjProp2", &prop->my_add_object)))
 #endif
       {
-        DEBUG("ObjProp2 object id is %d", prop->my_add_object);
+        DEBUG("ObjProp2 object id is %" PRId32, prop->my_add_object);
 
         if (!E(window_get_wimp_handle(0, prop->my_add_object, &prop->my_add_window)) &&
              register_event_handlers2(&*prop))
@@ -1423,7 +1423,7 @@ static bool dropped_on_icon_4(ObjPropDbox const *const prop, int const icon,
 
   size_t const nicons = (size_t)nbytes / sizeof(drop_icons[0]);
   for (size_t j = 0; j < nicons; ++j) {
-    DEBUGF("Component = 0x%x has icon[%zu] = %d\n",
+    DEBUGF("Component = %" PRId32 " has icon[%zu] = %d\n",
            component, j, drop_icons[j]);
     if (icon == drop_icons[j]) {
       return true;

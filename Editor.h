@@ -7,6 +7,7 @@
 #ifndef Editor_h
 #define Editor_h
 
+#include <stdint.h>
 #include <stdbool.h>
 
 #include "Vertex.h"
@@ -65,7 +66,7 @@ void Editor_resource_change(Editor *editor, EditorChange event,
 
 void Editor_auto_select(Editor *editor, struct EditWin *edit_win);
 void Editor_auto_deselect(Editor *editor);
-int Editor_misc_event(Editor *editor, int event_code);
+int Editor_misc_event(Editor *editor, int32_t event_code);
 
 bool Editor_mouse_click(Editor *editor, MapPoint fine_pos, int buttons,
                         bool shift, struct EditWin *edit_win);

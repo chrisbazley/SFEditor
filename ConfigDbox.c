@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdio.h"
 #include <string.h>
 #include <stdbool.h>
@@ -224,7 +225,7 @@ static void send_dataloadack(WimpMessage *const message)
   DEBUG("Sent DataLoadAck message (ref. %d)", message->hdr.my_ref);
 }
 
-static int radiobutton_state_changed(int const event_code, ToolboxEvent *const event,
+static int radiobutton_state_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == RadioButton_StateChanged);
@@ -245,7 +246,7 @@ static int radiobutton_state_changed(int const event_code, ToolboxEvent *const e
   return 1; /* claim event */
 }
 
-static int optionbutton_state_changed(int const event_code, ToolboxEvent *const event,
+static int optionbutton_state_changed(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == OptionButton_StateChanged);
@@ -269,7 +270,7 @@ static int optionbutton_state_changed(int const event_code, ToolboxEvent *const 
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -280,7 +281,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -403,7 +404,7 @@ void ConfigDbox_created(ObjectId const window_id)
   Config_tboxID = window_id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Window_AboutToBeShown, about_to_be_shown },

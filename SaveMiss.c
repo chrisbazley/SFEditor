@@ -19,6 +19,7 @@
  */
 
 /* ANSI library headers */
+#include <stdint.h>
 #include <assert.h>
 #include "stdio.h"
 #include <string.h>
@@ -132,7 +133,7 @@ static void resetdbox(EditSession *const session, ObjectId const self_id)
     ComponentId_WRITABLE_LEAFNAME : ComponentId_NUMBER_RANGE));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -149,7 +150,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int actionhandler(int const event_code, ToolboxEvent *const event,
+static int actionhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -250,7 +251,7 @@ static int actionhandler(int const event_code, ToolboxEvent *const event,
   }
 }
 
-static int writablehandler(int const event_code, ToolboxEvent *const event,
+static int writablehandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == WritableField_ValueChanged);
@@ -270,7 +271,7 @@ static int writablehandler(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int numberhandler(int const event_code, ToolboxEvent *const event,
+static int numberhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == NumberRange_ValueChanged);
@@ -290,7 +291,7 @@ static int numberhandler(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int radiobutton_state_changed(int const event_code,
+static int radiobutton_state_changed(int32_t const event_code,
   ToolboxEvent *const event, IdBlock *const id_block, void *const handle)
 {
   assert(event_code == RadioButton_StateChanged);
@@ -357,7 +358,7 @@ void SaveMiss_created(ObjectId const id)
   SaveMiss_sharedid = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Window_AboutToBeShown, about_to_be_shown },
