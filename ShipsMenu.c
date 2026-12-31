@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <inttypes.h>
 #include <string.h>
 #include <assert.h>
 
@@ -52,7 +53,7 @@ static char menu_text[ShipType_Fighter4 - ShipType_Fighter1 + 1][32];
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -70,7 +71,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
     return 0;
   }
 
-  DEBUG("Ship menu item %d selected", id_block->self_component);
+  DEBUG("Ship menu item %" PRId32 " selected", id_block->self_component);
 
   if (id_block->self_component != which_ticked)
   {
@@ -90,7 +91,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Rebuild menu (if necessary) and tick appropriate entry */
@@ -156,7 +157,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
       new_entry.text = menu_text[new_entry.component_id];
       new_entry.max_text = sizeof(menu_text[new_entry.component_id]);
 
-      DEBUGF("Adding entry %d to menu %d ('%s', tick %d)\n",
+      DEBUGF("Adding entry %" PRId32 " to menu %" PRId32 " ('%s', tick %d)\n",
       new_entry.component_id, id_block->self_id, new_entry.text,
       TEST_BITS(new_entry.flags, Menu_Entry_Ticked));
 
@@ -171,7 +172,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   } else {
     ComponentId const new_tick = (ComponentId)(launch_type - ShipType_Fighter1);
     if (new_tick != which_ticked) {
-      DEBUG("Moving menu tick from %d to %d", which_ticked, new_tick);
+      DEBUG("Moving menu tick from %" PRId32 " to %" PRId32, which_ticked, new_tick);
 
       /* Remove any existing menu tick */
       if (which_ticked != NULL_ComponentId)
@@ -196,7 +197,7 @@ void ShipsMenu_created(ObjectId const id)
   menu_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

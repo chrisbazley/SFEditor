@@ -173,7 +173,7 @@ static void cb_released(void)
   exit(EXIT_SUCCESS);
 }
 
-static int generic_event_handler(int const event_code, ToolboxEvent *const event,
+static int generic_event_handler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -319,7 +319,7 @@ static int prequit_wimphandler(WimpMessage *const message, void *const handle)
   return 1; /* claim event */
 }
 
-static int error_handler(int event_code, ToolboxEvent *const event,
+static int error_handler(int32_t event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Toolbox_Error);
@@ -347,7 +347,7 @@ static int compare_init_info(const void *const key, const void *const element)
   return strcmp(key, init_info->template_name);
 }
 
-static int autocreate_handler(int const event_code, ToolboxEvent *const event,
+static int autocreate_handler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Catch auto-created objects and initialise handlers etc. */
@@ -446,7 +446,7 @@ static int autocreate_handler(int const event_code, ToolboxEvent *const event,
   if (match != NULL)
   {
     assert(strcmp(toace->template_name, match->template_name) == 0);
-    DEBUGF("Calling function for object 0x%x created from template '%s'\n",
+    DEBUGF("Calling function for object %" PRId32 " created from template '%s'\n",
            id_block->self_id, toace->template_name);
 
     match->initialise(id_block->self_id);
@@ -454,7 +454,7 @@ static int autocreate_handler(int const event_code, ToolboxEvent *const event,
   }
   else
   {
-    DEBUGF("Don't know how to init object 0x%x created from template '%s'!\n",
+    DEBUGF("Don't know how to init object %" PRId32 " created from template '%s'!\n",
            id_block->self_id, toace->template_name);
     return 0; /* event not handled */
   }
@@ -464,7 +464,7 @@ static int autocreate_handler(int const event_code, ToolboxEvent *const event,
 
 void initialise(void)
 {
-  static int wimp_messages[] = {
+  static int32_t wimp_messages[] = {
         Wimp_MDataOpen,
         Wimp_MDataSave, Wimp_MDataSaveAck, Wimp_MDataLoad, Wimp_MDataLoadAck,
         Wimp_MRAMFetch, Wimp_MRAMTransmit,
@@ -486,7 +486,7 @@ void initialise(void)
    */
 
   static IdBlock id_block;
-  int toolbox_events = 0;
+  int32_t toolbox_events = 0;
   _Optional void *sa = NULL;
   _Optional const _kernel_oserror *e = toolbox_initialise (
                                                  0, KnownWimpVersion, wimp_messages,

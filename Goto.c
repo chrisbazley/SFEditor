@@ -19,6 +19,7 @@
  */
 
 /* ISO library files */
+#include <stdint.h>
 #include <stddef.h>
 #include <assert.h>
 
@@ -74,7 +75,7 @@ static void reset_dbox(EditWin *const edit_win, ObjectId const dbox_id)
 
 /* ----------------------------------------------------------------------- */
 
-static int goto_about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int goto_about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   void *client_handle;
@@ -97,7 +98,7 @@ static int goto_about_to_be_shown(int const event_code, ToolboxEvent *const even
 
 /* ----------------------------------------------------------------------- */
 
-static int goto_actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int goto_actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   void *client_handle;
@@ -150,7 +151,7 @@ void Goto_created(ObjectId id)
 {
   static const struct
   {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   }
   tbox_handlers[] =

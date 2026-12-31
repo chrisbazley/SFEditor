@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <stdbool.h>
 #include "stdio.h"
@@ -66,7 +67,7 @@ static void cb_released(void)
 
 /* ----------------------------------------------------------------------- */
 
-static int quit_handler(int const event_code, ToolboxEvent *const event,
+static int quit_handler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* We won't be alive to hear the MenusDeleted msg, so fake it */
@@ -117,7 +118,7 @@ void PreQuit_created(ObjectId const PreQuit_id)
   dbox_id = PreQuit_id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Quit_Quit, quit_handler },

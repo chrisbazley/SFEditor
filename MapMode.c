@@ -1607,7 +1607,7 @@ static void MapMode_cancel_select(Editor *const editor, bool const only_inside,
   }
 }
 
-static int MapMode_misc_event(Editor *const editor, int const event_code)
+static int MapMode_misc_event(Editor *const editor, int32_t const event_code)
 {
   switch (event_code)
   {

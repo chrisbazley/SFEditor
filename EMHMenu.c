@@ -21,7 +21,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include <assert.h>
-#include <stdint.h>
+#include <inttypes.h>
 
 #include "event.h"
 #include "toolbox.h"
@@ -65,7 +65,7 @@ menu_states[] =
 
 /* ---------------- Private functions ---------------- */
 
-static int selectionhandler(int const event_code, ToolboxEvent *const event,
+static int selectionhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_Selection);
@@ -111,7 +111,7 @@ static int selectionhandler(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int openhandler(int const event_code, ToolboxEvent *const event,
+static int openhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);
@@ -125,7 +125,7 @@ static int openhandler(int const event_code, ToolboxEvent *const event,
   _Optional char const *leafname_ptr = NULL;
 
   hourglass_on();
-  DEBUG("Mission selection menu %d (for dir %d) opened", id_block->self_id,
+  DEBUG("Mission selection menu %" PRId32 " (for dir %d) opened", id_block->self_id,
   which);
 
   /* Get pointer to array of leaf names of files within this directory */
@@ -177,7 +177,7 @@ static int openhandler(int const event_code, ToolboxEvent *const event,
 
   /* Remove any existing menu tick */
   if (menu_states[which].ticked != NULL_ComponentId) {
-    DEBUG("Unticking entry %d of menu %d", menu_states[which].ticked,
+    DEBUG("Unticking entry %" PRId32 " of menu %" PRId32, menu_states[which].ticked,
           id_block->self_id);
     E(menu_set_tick(0, id_block->self_id,
                              menu_states[which].ticked, 0));
@@ -195,7 +195,7 @@ static int openhandler(int const event_code, ToolboxEvent *const event,
       if (stricmp(read_name, &*leafname_ptr) == 0) {
         /* Tick menu entry to show it is selected */
         E(menu_set_tick(0, id_block->self_id, entry, 1));
-        DEBUG("Ticking entry %d of menu %d", entry, id_block->self_id);
+        DEBUG("Ticking entry %" PRId32 " of menu %" PRId32, entry, id_block->self_id);
         menu_states[which].ticked = entry;
         break;
       }
@@ -213,7 +213,7 @@ static void EMHmenu_created(ObjectId const id, filescan_type which)
   assert(which <= FS_MISSION_U);
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, selectionhandler },

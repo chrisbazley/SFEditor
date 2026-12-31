@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <string.h>
 #include <stdbool.h>
@@ -55,7 +56,7 @@ ObjectId IbarMenu_id = NULL_ObjectId;
 
 /* ---------------- Private functions ---------------- */
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Grey/ungrey entries on the root iconbar menu */
@@ -78,7 +79,7 @@ void IbarMenu_created(ObjectId const id)
   IbarMenu_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_AboutToBeShown, about_to_be_shown }

@@ -155,7 +155,7 @@ static bool read_win(InfoPropDbox *const prop)
   return ok;
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -185,7 +185,7 @@ static int actionbutton_selected(int const event_code, ToolboxEvent *const event
   return 1; /* event handled */
 }
 
-static int iprop_about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int iprop_about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(id_block);
@@ -197,7 +197,7 @@ static int iprop_about_to_be_shown(int const event_code, ToolboxEvent *const eve
   return 1;
 }
 
-static int has_been_hidden(int const event_code, ToolboxEvent *const event,
+static int has_been_hidden(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_HasBeenHidden);
@@ -218,7 +218,7 @@ static bool register_event_handlers(InfoPropDbox *const prop)
 {
   assert(prop != NULL);
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } tbox_handlers[] = {
     { Window_AboutToBeShown, iprop_about_to_be_shown },
@@ -262,7 +262,7 @@ static _Optional InfoPropDbox *create_dbox(InfoPropDboxes *const prop_dboxes, Ta
   };
 
   if (!E(toolbox_create_object(0, "InfoProp", &prop->my_object))) {
-    DEBUG("InfoProp object id is %d", prop->my_object);
+    DEBUG("InfoProp object id is %" PRId32, prop->my_object);
 
   for (TargetInfoTextIndex k = TargetInfoTextIndex_First;
        k < TargetInfoTextIndex_Count;

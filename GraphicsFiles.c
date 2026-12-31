@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <stdbool.h>
 
@@ -61,7 +62,7 @@ ObjectId GraphicsFiles_id = NULL_ObjectId;
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_Selection);
@@ -88,7 +89,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   return 1; /* event handled */
 }
 
-static int menu_submenu(int const event_code, ToolboxEvent *const event,
+static int menu_submenu(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Set up picker dbox before it is shown */
@@ -128,7 +129,7 @@ static int menu_submenu(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Menu_AboutToBeShown);
@@ -174,7 +175,7 @@ void GraphicsFiles_created(ObjectId const id)
   GraphicsFiles_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

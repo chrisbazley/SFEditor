@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdio.h"
 
 #include "event.h"
@@ -45,7 +46,7 @@ static ObjectId dcs_sharedid = NULL_ObjectId;
 /* ----------------------------------------------------------------------- */
 /*                         Private functions                               */
 
-static int actions_handler(int const event_code, ToolboxEvent *const event,
+static int actions_handler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);

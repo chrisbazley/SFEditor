@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <assert.h>
 
@@ -87,7 +88,7 @@ static void ShipsMode_auto_deselect(Editor *const editor)
 }
 
 static int ShipsMode_misc_event(Editor *const editor,
-  int const event_code)
+  int32_t const event_code)
 {
   return 0; /* not interested */
 }

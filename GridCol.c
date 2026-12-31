@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "toolbox.h"
 #include "colourdbox.h"
 #include "event.h"
@@ -39,7 +40,7 @@ ObjectId GridCol_id = NULL_ObjectId;
 
 /* ---------------- Private functions ---------------- */
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ColourDbox_AboutToBeShown);
@@ -57,7 +58,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int colour_selected(int const event_code, ToolboxEvent *const event,
+static int colour_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ColourDbox_ColourSelected);
@@ -94,7 +95,7 @@ void GridCol_created(ObjectId const id)
   GridCol_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { ColourDbox_ColourSelected, colour_selected },

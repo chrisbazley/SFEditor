@@ -23,7 +23,7 @@
 #include <string.h>
 #include <assert.h>
 #include <stdbool.h>
-#include <stdint.h>
+#include <inttypes.h>
 
 #include "event.h"
 #include "toolbox.h"
@@ -80,7 +80,7 @@ static struct fm_menu_info menu_states[] =
 
 /* ---------------- Private functions ---------------- */
 
-static int menu_selection(int const event_code, ToolboxEvent *const event,
+static int menu_selection(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -96,10 +96,10 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   filescan_type const which = (filescan_type)(intptr_t)handle;
   DataType const data_type = filescan_get_data_type(which);
 
-  DEBUG("Entry %d of files menu %d (for dir %d) selected",
+  DEBUG("Entry %" PRId32 " of files menu %" PRId32 " (for dir %d) selected",
         id_block->self_component, id_block->self_id, which);
 
-  DEBUG("%d entries%s", menu_states[which].next_cid,
+  DEBUG("%" PRId32 " entries%s", menu_states[which].next_cid,
         data_type_allow_none(data_type) ? " inc. 'None'" : "");
 
   if (id_block->self_component == menu_states[which].ticked) {
@@ -131,7 +131,7 @@ static int menu_selection(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   /* Rebuild menu (if necessary) and tick appropriate entry */
@@ -152,7 +152,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
 
   hourglass_on();
 
-  DEBUG("Files selection menu %d (for dir %d) opened", id_block->self_id, which);
+  DEBUG("Files selection menu %" PRId32 " (for dir %d) opened", id_block->self_id, which);
 
   /* Get pointer to array of leaf names of files within this directory */
   _Optional filescan_leafname *const f = filescan_get_leaf_names(which, &new_vsn);
@@ -185,14 +185,14 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
                                     &menu_states[which].next_cid, true,
                                     data_type_allow_none(data_type), false,
                                     selected_name);
-      DEBUG("fsmenu_build informs us that entry %d of menu %d is ticked",
+      DEBUG("fsmenu_build informs us that entry %" PRId32 " of menu %" PRId32 " is ticked",
       menu_states[which].ticked, id_block->self_id);
     }
 
   } else {
     /* Remove any existing menu tick */
     if (menu_states[which].ticked != NULL_ComponentId) {
-      DEBUG("Unticking entry %d of menu %d", menu_states[which].ticked,
+      DEBUG("Unticking entry %" PRId32 " of menu %" PRId32, menu_states[which].ticked,
             id_block->self_id);
 
       E(menu_set_tick(0, id_block->self_id, menu_states[which].ticked,
@@ -216,7 +216,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
         /* Tick menu entry to show it is selected */
         E(menu_set_tick(0, id_block->self_id, entry, 1));
 
-        DEBUG("Ticking entry %d of menu %d for directory %d", entry,
+        DEBUG("Ticking entry %" PRId32 " of menu %" PRId32 " for directory %d", entry,
         id_block->self_id, which);
 
         menu_states[which].ticked = entry;
@@ -238,7 +238,7 @@ static void filesmenu_created(ObjectId const id, filescan_type const which)
   /* Install event handlers
   (cannot cast enum to pointer - don't know why) */
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_Selection, menu_selection },

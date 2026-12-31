@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include <assert.h>
 
 /* RISC OS library files */
@@ -53,7 +54,7 @@ static void update_snakes_menu(PaletteData *const pal_data)
                   Palette_get_labels_flag(pal_data)));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(handle);
@@ -76,7 +77,7 @@ void SnakesMenu_created(ObjectId const id)
   snakes_menu_id = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Menu_AboutToBeShown, about_to_be_shown }

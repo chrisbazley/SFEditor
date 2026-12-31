@@ -19,6 +19,7 @@
  */
 
 /* ANSI library headers */
+#include <stdint.h>
 #include <assert.h>
 #include <string.h>
 
@@ -76,7 +77,7 @@ static void resetdbox(EditSession *const session, ObjectId const self_id)
   E(set_gadget_faded(self_id, SAVEMAP_OPTION_ONLYCHANGES, false));
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -94,7 +95,7 @@ static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
   return 1; /* claim event */
 }
 
-static int writablehandler(int const event_code, ToolboxEvent *const event,
+static int writablehandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == WritableField_ValueChanged);
@@ -113,7 +114,7 @@ static int writablehandler(int const event_code, ToolboxEvent *const event,
 }
 
 
-static int actionhandler(int const event_code, ToolboxEvent *const event,
+static int actionhandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -166,7 +167,7 @@ void SaveMap_created(ObjectId const id)
   SaveMap_sharedid = id;
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { Window_AboutToBeShown, about_to_be_shown },

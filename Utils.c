@@ -135,7 +135,7 @@ bool set_ptr_shape(char const *name, int active_x, int active_y)
 
 void redraw_gadget(ObjectId const window, ComponentId const gadget)
 {
-  DEBUG("Forcing gadget %d in window %d to be redrawn", gadget, window);
+  DEBUG("Forcing gadget %" PRId32 " in window %" PRId32 " to be redrawn", gadget, window);
 
   BBox gadget_bbox;
   if (!E(gadget_get_bbox(0, window, gadget, &gadget_bbox))) {
@@ -254,7 +254,7 @@ bool object_is_showing(ObjectId const id)
   return TEST_BITS(state, Toolbox_GetObjectState_Showing);
 }
 
-int hand_back_caret(int const event_code, ToolboxEvent *const event,
+int hand_back_caret(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_HasBeenHidden);
@@ -321,19 +321,19 @@ _Optional void *get_ancestor_handle_if_showing(ObjectId const self_id)
   ObjectId ancestor_id;
   if (E(toolbox_get_ancestor(0, self_id, &ancestor_id, NULL)))
   {
-    DEBUG("Failed to get ancestor of object 0x%x", self_id);
+    DEBUG("Failed to get ancestor of object %" PRId32, self_id);
     return NULL;
   }
 
   if (ancestor_id == NULL_ObjectId)
   {
-    DEBUG("No ancestor of object 0x%x", self_id);
+    DEBUG("No ancestor of object %" PRId32, self_id);
     return NULL;
   }
 
   if (toolbox_get_client_handle(0, ancestor_id, &handle) != NULL)
   {
-    DEBUG("Failed to get client handle of ancestor 0x%x", ancestor_id);
+    DEBUG("Failed to get client handle of ancestor %" PRId32, ancestor_id);
     return NULL;
   }
 
@@ -463,7 +463,7 @@ bool verbose_remove(char const *filename)
 void set_button(ObjectId const window, ComponentId const gadget,
   bool const condition)
 {
-  DEBUG("Ensuring button 0x%x in window 0x%x is %sselected", gadget, window,
+  DEBUG("Ensuring button %" PRId32 " in window %" PRId32 " is %sselected", gadget, window,
         condition ? "" : "not ");
 
   int icon_flags; // WTF
@@ -504,7 +504,7 @@ bool update_menu_tick(IdBlock *id_block)
   E(menu_get_tick(0, id_block->self_id, id_block->self_component,
                            &ticked));
 
-  DEBUG("Setting entry %d of menu %d to %s", id_block->self_component,
+  DEBUG("Setting entry %" PRId32 " of menu %" PRId32 " to %s", id_block->self_component,
         id_block->self_id, !ticked ? "ticked" : "unticked");
 
   E(menu_set_tick(0, id_block->self_id, id_block->self_component,
@@ -515,7 +515,7 @@ bool update_menu_tick(IdBlock *id_block)
 
 bool wipe_menu(ObjectId const menu, ComponentId const last_entry)
 {
-  DEBUG("Wiping entries 0 to %d from menu %d", last_entry, menu);
+  DEBUG("Wiping entries 0 to %" PRId32 " from menu %" PRId32, last_entry, menu);
 
   for (ComponentId i = 0; i <= last_entry; i++)
     ON_ERR_RPT_RTN_V(menu_remove_entry(0, menu, i), false);

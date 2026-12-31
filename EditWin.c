@@ -1159,10 +1159,10 @@ static int scroll_request(int const event_code, WimpPollBlock *const event,
   return 1; /* claim event */
 }
 
-static void show_perf(EditSession *const session, int const event_code)
+static void show_perf(EditSession *const session, int32_t const event_code)
 {
   static const struct {
-    int event_code;
+    int32_t event_code;
     ShipType ship_type;
   } map[] = {
     {EVENT_MISSION_PERF1, ShipType_Fighter1},
@@ -1336,7 +1336,7 @@ static void begin_paste(EditWin *const edit_win)
   E(entity2_request_data(&data_request, paste_read_cb, paste_failed_cb, edit_win));
 }
 
-static int useracthandler(int const event_code, ToolboxEvent *const event,
+static int useracthandler(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   NOT_USED(event);
@@ -2255,7 +2255,7 @@ static int dataload_msg_handler(WimpMessage *const message, void *const handle)
 
 static const struct
 {
-  int                 msg_no;
+  int32_t             msg_no;
   WimpMessageHandler *handler;
 }
 message_handlers[] =
@@ -2642,7 +2642,7 @@ bool EditWin_init(EditWin *const edit_win, Editor *const editor,
 
   /* Create new map edit_win window and associate with our data block */
   if (!E(toolbox_create_object(0, "EditWin", &edit_win->window_id))) {
-    DEBUG("Main window for new edit_win is 0x%x", edit_win->window_id);
+    DEBUG("Main window for new edit_win is %" PRId32, edit_win->window_id);
 
     /* Add this edit_win to the iconbar menu (real title will be set later) */
     if (!E(ViewsMenu_add(edit_win->window_id, "Bridget", Session_get_filename(session))))
@@ -3464,7 +3464,7 @@ void EditWin_show_dbox(EditWin const *const edit_win, unsigned int const flags, 
   assert(edit_win != NULL);
   assert(dbox_id != NULL_ObjectId);
 
-  DEBUG("Showing object 0x%x relative to edit_win %p", dbox_id, (void *)edit_win);
+  DEBUG("Showing object %" PRId32 " relative to edit_win %p", dbox_id, (void *)edit_win);
 
   open_topleftofwin(flags, dbox_id, edit_win->window_id,
                     edit_win->window_id, NULL_ComponentId);
@@ -3475,7 +3475,7 @@ void EditWin_show_dbox_at_ptr(EditWin const *const edit_win,
 {
   assert(edit_win != NULL);
   assert(dbox_id != NULL_ObjectId);
-  DEBUG("Showing object 0x%x at pointer for edit_win %p", dbox_id, (void *)edit_win);
+  DEBUG("Showing object %" PRId32 " at pointer for edit_win %p", dbox_id, (void *)edit_win);
 
   E(toolbox_show_object(Toolbox_ShowObject_AsMenu, dbox_id,
                         Toolbox_ShowObject_AtPointer, NULL,
@@ -3488,7 +3488,7 @@ void EditWin_show_window_aligned_right(EditWin const *const edit_win,
 {
   assert(edit_win != NULL);
   assert(win_id != NULL_ObjectId);
-  DEBUG("Showing object 0x%x aligned to the right of edit_win %p", win_id, (void *)edit_win);
+  DEBUG("Showing object %" PRId32 " aligned to the right of edit_win %p", win_id, (void *)edit_win);
 
   /* Enabling about-to-be-shown events for the edit_win object breaks this because its
      Wimp window state is not up-to-date during creation of a new edit_win. Don't! */
@@ -3531,7 +3531,7 @@ void EditWin_show_toolbar(EditWin const *const edit_win, ObjectId const tools_id
 {
   assert(edit_win != NULL);
   assert(tools_id != NULL_ObjectId);
-  DEBUG("Showing object 0x%x as toolbar of edit_win %p", tools_id, (void *)edit_win);
+  DEBUG("Showing object %" PRId32 " as toolbar of edit_win %p", tools_id, (void *)edit_win);
 
   ON_ERR_RPT_RTN(window_set_tool_bars(Window_ExternalTopLeftToolbar,
      edit_win->window_id, NULL_ObjectId, NULL_ObjectId, NULL_ObjectId, tools_id));

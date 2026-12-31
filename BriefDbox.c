@@ -18,6 +18,7 @@
  *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <stdint.h>
 #include "stdlib.h"
 #include <string.h>
 #include <limits.h>
@@ -133,7 +134,7 @@ static void setup_win(BriefingData *const briefing, ObjectId const id)
   }
 }
 
-static int actionbutton_selected(int const event_code, ToolboxEvent *const event,
+static int actionbutton_selected(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == ActionButton_Selected);
@@ -170,7 +171,7 @@ static int actionbutton_selected(int const event_code, ToolboxEvent *const event
   return 1; /* event handled */
 }
 
-static int about_to_be_shown(int const event_code, ToolboxEvent *const event,
+static int about_to_be_shown(int32_t const event_code, ToolboxEvent *const event,
   IdBlock *const id_block, void *const handle)
 {
   assert(event_code == Window_AboutToBeShown);
@@ -210,7 +211,7 @@ bool BriefDbox_init(BriefDboxData *const briefing_data,
   E(textarea_set_font(0, briefing_data->my_object, ComponentId_TextArea, "Corpus.Bold", 150, 225));
 
   static const struct {
-    int event_code;
+    int32_t event_code;
     ToolboxEventHandler *handler;
   } handlers[] = {
     { ActionButton_Selected, actionbutton_selected },

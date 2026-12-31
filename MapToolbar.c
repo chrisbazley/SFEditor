@@ -181,7 +181,7 @@ static int pointer_leave(int const event_code, WimpPollBlock *const event,
   return 1; /* claim event */
 }
 
-//static int clipboardchanged(int const event_code, ToolboxEvent *const event,
+//static int clipboardchanged(int32_t const event_code, ToolboxEvent *const event,
 //  IdBlock *const id_block, void *const handle)
 //{
 //  /* Clipboard contents changed - update paste button */
@@ -292,7 +292,7 @@ bool MapToolbar_init(MapToolbar *const toolbar, Editor *const editor)
 
   /* Create tools window */
   if (!E(toolbox_create_object(0, "MapTools", &toolbar->my_object))) {
-    DEBUG("MapToolbar object id is 0x%x", toolbar->my_object);
+    DEBUG("MapToolbar object id is %" PRId32, toolbar->my_object);
 
     if (register_wimp_handlers(toolbar)) {
       return true;
