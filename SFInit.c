@@ -139,10 +139,11 @@
 #include "Optional.h"
 #endif
 
+#define ErrNum_ToSaveDrag 0x80b633
+#define ErrNum_LockedFile 0x131c3
+
 enum {
   KnownWimpVersion = 310,
-  ErrNum_ToSaveDrag = 0x80b633,
-  ErrNum_LockedFile = 0x131c3,
   MaxTaskNameLen    = 31,
   NULL_TIME_SLICE = 10,
   MinWimpVersion = 321, /* Earliest version of window manager to support
